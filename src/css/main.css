@@ -1,17 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap')
-layer(base);
+@import url('https://use.typekit.net/gpt8xnv.css') layer(base);
 
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+:root {
+    --p-blue: #9cc4ff;
+    --p-red: #f4300f;
+    --p-red-brown: #65231d;
+    --p-yellow: #ffe9c0;
+    --brown: #540a04;
+    --brown-15: #6e2f2a;
+    --brown-30: #87544f;
+    --brown-vit: #c39e87;
+}
+
 @theme {
-    --font-body: var(--theme-font-body, monospace);
+    --breakpoint-2xsm: 375px;
+    --breakpoint-xsm: 505px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 900px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1400px;
+
+    --font-body: 'neue-kabel', sans-serif;
+
+    --text-h1: clamp(5rem, 3.625rem + 6.6667vw, 9.625rem);
+    --text-h2: clamp(2.1375rem, 1.695rem + 1.966vw, 3.465rem);
+    --text-h3: clamp(2.8125rem, 1.3542rem + 6.4815vw, 7.1875rem);
+    --text-tools: clamp(1.1875rem, 1.1042rem + 0.3704vw, 1.4375rem);
+    --text-category: clamp(2.25rem, 1.8333rem + 1.8519vw, 3.5rem);
+
+    --font-weight-thin: 100;
+    --font-weight-extra-light: 200;
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-book: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+
     --background-color-main: var(--theme-dark);
     --background-color-inverse: var(--theme-on-dark);
     --text-color-main: var(--theme-on-dark);
     --text-color-inverse: var(--theme-dark);
     --container-8xl: 96rem;
     --spacing-icon: 1em;
+
+    --color-p-blue: var(--p-blue);
+    --color-p-red: var(--p-red);
+    --color-p-red-brown: var(--p-red-brown);
+    --color-p-yellow: var(--p-yellow);
+    --color-brown: var(--brown);
+    --color-brown-15: var(--brown-15);
+    --color-brown-30: var(--brown-30);
+    --color-brown-vit: var(--brown-vit);
 }
 
 @layer base {
@@ -158,4 +202,67 @@ layer(base);
         @apply text-inverse;
         background-size: 100% 100%;
     }
+}
+
+@utility textheader {
+    font-size: 18px;
+    letter-spacing: -0.04em;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-brown);
+}
+
+@utility text-h1 {
+    font-size: var(--text-h1);
+    letter-spacing: 5%;
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-body);
+    color: var(--color-brown);
+}
+
+@utility text-h2 {
+    font-size: var(--text-h2);
+    letter-spacing: 10%;
+    font-weight: var(--font-weight-book);
+    font-family: var(--font-body);
+    color: var(--color-brown);
+    opacity: 90%;
+}
+
+@utility text-h3 {
+    font-size: var(--text-h1 3);
+    letter-spacing: -1%;
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-body);
+}
+
+@utility tools {
+    font-size: var(--text-tools);
+    letter-spacing: 10%;
+    font-weight: var(--font-weight-regular);
+    font-family: var(--font-body);
+    color: var(--color-brown-15);
+}
+
+@utility tools-2 {
+    font-size: clamp(0.8125rem, 0.75rem + 0.2778vw, 1rem);
+
+    text-wrap: balance;
+    letter-spacing: 10%;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-regular);
+    font-family: var(--font-body);
+    color: var(--color-brown-15);
+}
+
+@utility category-hover {
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -1%;
+    font-family: var(--font-body);
+    line-height: 1;
+}
+@utility category-text {
+    font-weight: var(--font-weight-regular);
+    color: var(--color-brown-15);
+    letter-spacing: -1%;
+    font-family: var(--font-body);
 }

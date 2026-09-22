@@ -1,19 +1,67 @@
 ---
 type: ProjectLayout
-title: One more cool project
+title: Södra
 colors: colors-a
-date: '2022-01-22'
-client: Awesome client
-description: >-
-  It’s hard to imagine that I’ve that I wrote all this code by myself, probably because I worked with an entire team :) but they definitely followed my lead most of the time.
+description: Content Design
+tools: FIGMA | PHOTOSHOP | LIGHTROOM | AFTER EFFECTS | NIKON D300
+cat1Title: Överblick
+cat1Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ante lorem, tincidunt ac leo efficitur, feugiat tempor odio. Curabitur at auctor sapien. Etiam at cursus enim. Suspendisse sed augue tortor. Nunc eu magna vitae lorem pellentesque fermentum. Sed in facilisis dui. Nulla molestie risus in mi dapibus, eget porta lorem semper. Donec sed facilisis nibh. Curabitur eget dui in libero euismod commodo nec sit amet est. Etiam id ipsum aliquam, vehicula erat sit amet, consequat tortor.
+cat2Title: Utmaningen
+cat2Text: Detta projekt handlade om lorem pellentesque fermentum. Sed in facilisis dui. Nulla molestie risus in mi dapibus, eget porta lorem semper. Donec sed facilisis nibh. Curabitur eget dui in libero euismod commodo nec sit amet est. Etiam id ipsum aliquam,
+cat3Title: Processen
+cat3Text: ost
+cat4Title: Reflektion
+cat4Text: handlade om
+
 featuredImage:
   type: ImageBlock
   url: /images/bg3.jpg
   altText: Project thumbnail image
+
 media:
   type: ImageBlock
-  url: /images/bg3.jpg
+  url: /images/kopiatest.png
   altText: Project image
+
+resImage1: /images/SödraKlar.mp4
+resImage2: /images/kopiatest.png
+resImage3: /images/kopiatest.png
+resImage4: /images/kopiatest.png
+resImage5: /images/kopiatest.png
+resImage6: /images/kopiatest.png
+resImage7: /images/huvudbild-avslut.png
+
+resDate1: '01/07'
+resDate2: '02/07'
+resDate3: '03/07'
+resDate4: '04/07'
+resDate5: '05/07'
+resDate6: '06/07'
+resDate7: '07/07'
+
+processImage1: /images/gallery-1.jpg
+processText1: I denna del gjorde jag såhär
+
+processImage2: /images/logo1.svg
+processText2: I så är
+
+processImage3: /images/post-1.jpg
+processText3: blo bla
+
+processImage4: /images/person-1.jpg
+processText4: umi oma
+
+processImage5: /images/person-2.jpg
+processText5: lalalla
+
+processImage6: /images/person-3.jpg
+processText6: bi bi bi
+
+processImage7: /images/post-2.jpg
+processText7: Inte ens dina riktiga föräldrar
+
+processImage8: /images/post-3.jpg
+processText8: Jo det är dom.
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ante lorem, tincidunt ac leo efficitur, feugiat tempor odio. Curabitur at auctor sapien. Etiam at cursus enim. Suspendisse sed augue tortor. Nunc eu magna vitae lorem pellentesque fermentum. Sed in facilisis dui. Nulla molestie risus in mi dapibus, eget porta lorem semper. Donec sed facilisis nibh. Curabitur eget dui in libero euismod commodo nec sit amet est. Etiam id ipsum aliquam, vehicula erat sit amet, consequat tortor.

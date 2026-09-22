@@ -3,24 +3,29 @@
     "favicon": "/images/favicon.svg",
     "header": {
         "type": "Header",
-        "headerVariant": "variant-c",
+        "headerVariant": "variant-d",
         "isSticky": false,
-        "title": "Personal",
-        "isTitleVisible": true,
+        "title": "Hem",
+        "isTitleVisible": false,
         "primaryLinks": [
             {
                 "type": "Link",
-                "label": "Info",
+                "label": "Hem",
                 "url": "/info"
             },
             {
                 "type": "Link",
-                "label": "Projects",
+                "label": "Projekt",
                 "url": "/projects"
             },
             {
                 "type": "Link",
-                "label": "Blog",
+                "label": "Foto",
+                "url": "/foto"
+            },
+            {
+                "type": "Link",
+                "label": "Om Mig",
                 "url": "/blog"
             }
         ],
@@ -40,6 +45,10 @@
                 "icon": "github"
             }
         ],
+        "ctaLink": {
+            "label": "Ta kontakt",
+            "url": "/kontakt"
+        },
         "styles": {
             "self": {
                 "width": "full"
@@ -88,12 +97,7 @@
         "styles": {
             "self": {
                 "width": "narrow",
-                "padding": [
-                    "pt-16",
-                    "pb-16",
-                    "pr-4",
-                    "pl-4"
-                ]
+                "padding": ["pt-16", "pb-16", "pr-4", "pl-4"]
             }
         }
     }

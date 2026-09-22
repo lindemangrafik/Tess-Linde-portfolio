@@ -542,6 +542,7 @@ export type ProjectLayout = BaseContentObject & {
     date: string;
     client?: string;
     description?: string;
+    tools?: string;
     featuredImage?: ImageBlock;
     media?: ImageBlock | VideoBlock;
     bottomSections?: SectionModels[];

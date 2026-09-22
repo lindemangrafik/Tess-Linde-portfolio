@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 import { Link, Social } from '@/components/atoms';
+import DrawUnderlineLink from '@/components/molecules/DrawUnderlineLink';
 import ImageBlock from '@/components/molecules/ImageBlock';
 import CloseIcon from '@/components/svgs/close';
 import MenuIcon from '@/components/svgs/menu';
@@ -12,7 +13,7 @@ export default function Header(props) {
     const { isSticky, styles = {}, ...rest } = props;
     const headerWidth = styles.self?.width ?? 'narrow';
     return (
-        <header className={classNames(isSticky ? 'sticky top-0 z-10' : 'relative', 'border-b border-current')}>
+        <header className={classNames(isSticky ? 'sticky top-0 z-10' : 'relative', '')}>
             <div
                 className={classNames({
                     'max-w-7xl mx-auto xl:border-x xl:border-current': headerWidth === 'narrow',
@@ -30,57 +31,38 @@ export default function Header(props) {
 }
 
 function HeaderVariants(props) {
-    const { headerVariant = 'variant-a', ...rest } = props;
-    switch (headerVariant) {
-        case 'variant-b':
-            return <HeaderVariantB {...rest} />;
-        case 'variant-c':
-            return <HeaderVariantC {...rest} />;
-        default:
-            return <HeaderVariantA {...rest} />;
+    const { headerVariant = 'variant-d', ...rest } = props;
+    if (headerVariant === 'variant-c') {
+        return <HeaderVariantC {...rest} />;
     }
+    return <HeaderVariantD {...rest} />;
 }
 
-function HeaderVariantA(props) {
-    const { primaryLinks = [], socialLinks = [], ...logoProps } = props;
-    return (
-        <div className="relative flex items-stretch">
-            <SiteLogoLink {...logoProps} />
-            {primaryLinks.length > 0 && (
-                <ul className="hidden border-r border-current divide-x divide-current lg:flex">
-                    <ListOfLinks links={primaryLinks} inMobileMenu={false} />
-                </ul>
-            )}
-            {socialLinks.length > 0 && (
-                <ul className="hidden ml-auto border-l border-current lg:flex">
-                    <ListOfSocialLinks links={socialLinks} inMobileMenu={false} />
-                </ul>
-            )}
-            {(primaryLinks.length > 0 || socialLinks.length > 0) && <MobileMenu {...props} />}
-        </div>
-    );
-}
+function HeaderVariantD(props) {
+    const { primaryLinks = [], ctaLink, ...logoProps } = props;
 
-function HeaderVariantB(props) {
-    const { primaryLinks = [], socialLinks = [], ...logoProps } = props;
     return (
-        <div className="relative flex items-stretch">
+        <div className="relative flex items-center justify-between bg-p-yellow w-[calc(100%-2rem)] max-w-[1100px] h-13 mx-auto mt-8 px-12 border-2 border-brown rounded-full">
             <SiteLogoLink {...logoProps} />
+
             {primaryLinks.length > 0 && (
-                <ul className="hidden ml-auto border-l border-current divide-x divide-current lg:flex">
-                    <ListOfLinks links={primaryLinks} inMobileMenu={false} />
+                <ul className="hidden lg:flex items-center gap-7">
+                    <ListOfLinksD links={primaryLinks} />
                 </ul>
             )}
-            {socialLinks.length > 0 && (
-                <ul
-                    className={classNames('hidden border-l border-current lg:flex', {
-                        'ml-auto': primaryLinks.length === 0
-                    })}
+
+            {ctaLink && (
+                <Link
+                    href={ctaLink.url}
+                    className="hidden lg:flex items-center justify-center h-[30px] px-6 rounded-[6px] bg-brown/50 text-white font-kabel font-medium text-[20px]"
                 >
-                    <ListOfSocialLinks links={socialLinks} inMobileMenu={false} />
-                </ul>
+                    {ctaLink.label}
+                </Link>
             )}
-            {(primaryLinks.length > 0 || socialLinks.length > 0) && <MobileMenu {...props} />}
+
+            {(primaryLinks.length > 0 || ctaLink) && (
+                <MobileMenu primaryLinks={primaryLinks} socialLinks={[]} {...logoProps} />
+            )}
         </div>
     );
 }
@@ -107,6 +89,14 @@ function HeaderVariantC(props) {
             {(primaryLinks.length > 0 || socialLinks.length > 0) && <MobileMenu {...props} />}
         </div>
     );
+}
+
+function ListOfLinksD({ links }) {
+    return links.map((link, index) => (
+        <li key={index}>
+            <DrawUnderlineLink href={link.url}>{link.label}</DrawUnderlineLink>
+        </li>
+    ));
 }
 
 function MobileMenu(props) {
