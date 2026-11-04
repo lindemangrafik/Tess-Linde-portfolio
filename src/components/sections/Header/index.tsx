@@ -42,7 +42,7 @@ function HeaderVariantD(props) {
     const { primaryLinks = [], ctaLink, ...logoProps } = props;
 
     return (
-        <div className="relative flex items-center justify-between bg-p-yellow w-[calc(100%-2rem)] max-w-[1100px] h-13 mx-auto mt-8 px-12 border-2 border-brown rounded-full">
+        <div className="relative flex items-center justify-between bg-p-yellow w-[calc(100%-2rem)] max-w-[1100px] h-13 mx-auto mt-6 lg:mt-8 pr-2 lg:px-12 lg:border-2 lg:border-brown rounded-full">
             <SiteLogoLink {...logoProps} />
 
             {primaryLinks.length > 0 && (
@@ -98,7 +98,6 @@ function ListOfLinksD({ links }) {
         </li>
     ));
 }
-
 function MobileMenu(props) {
     const { primaryLinks = [], socialLinks = [], ...logoProps } = props;
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -119,34 +118,51 @@ function MobileMenu(props) {
         <div className="ml-auto lg:hidden">
             <button
                 aria-label="Open Menu"
-                className="h-10 min-h-full p-4 text-lg border-l border-current focus:outline-hidden"
+                className="h-10 min-h-full p-2 text-lg  focus:outline-hidden"
                 onClick={() => setIsMenuOpen(true)}
             >
                 <MenuIcon className="fill-current w-icon h-icon" />
             </button>
-            <div className={classNames('fixed inset-0 z-20 overflow-y-auto bg-main', isMenuOpen ? 'block' : 'hidden')}>
+
+            {/* BACKDROP */}
+            <div
+                className={classNames(
+                    'fixed z-10 inset-0 bg-black/30 transition-opacity duration-300',
+                    isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                )}
+                aria-hidden="true"
+                onClick={() => setIsMenuOpen(false)}
+            />
+
+            {/* MENYN */}
+            <div
+                className={classNames(
+                    'fixed z-20 top-0 right-0 h-full w-[300px] bg-brown-vit transition-transform duration-300 ease-in-out',
+                    isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+                )}
+            >
                 <div className="flex flex-col min-h-full">
-                    <div className="flex items-stretch justify-between border-b border-current">
+                    <div className="flex items-stretch justify-between">
                         <SiteLogoLink {...logoProps} />
-                        <div className="border-l border-current">
+                        <div className="">
                             <button
                                 aria-label="Close Menu"
                                 className="h-10 min-h-full p-4 text-lg focus:outline-hidden"
                                 onClick={() => setIsMenuOpen(false)}
                             >
-                                <CloseIcon className="fill-current w-icon h-icon" />
+                                <CloseIcon className="fill-current w-6  h-6 " />
                             </button>
                         </div>
                     </div>
                     {(primaryLinks.length > 0 || socialLinks.length > 0) && (
-                        <div className="flex flex-col items-center justify-center px-4 py-20 space-y-12 grow">
+                        <div className="flex flex-col items-center px-4 py-20 space-y-12 grow">
                             {primaryLinks.length > 0 && (
-                                <ul className="space-y-6">
+                                <ul className="space-y-11">
                                     <ListOfLinks links={primaryLinks} inMobileMenu={true} />
                                 </ul>
                             )}
                             {socialLinks.length > 0 && (
-                                <ul className="flex flex-wrap justify-center border border-current divide-x divide-current">
+                                <ul className="flex flex-wrap justify-center">
                                     <ListOfSocialLinks links={socialLinks} inMobileMenu={true} />
                                 </ul>
                             )}
@@ -173,14 +189,25 @@ function SiteLogoLink({ title, isTitleVisible, logo }) {
 }
 
 function ListOfLinks({ links, inMobileMenu }) {
-    return links.map((link, index) => (
-        <li key={index} className={classNames(inMobileMenu ? 'text-center w-full' : 'inline-flex items-stretch')}>
-            <HeaderLink
-                {...link}
-                className={classNames(inMobileMenu ? 'text-xl bottom-shadow-1 hover:bottom-shadow-5' : 'p-4 link-fill')}
-            />
-        </li>
-    ));
+    const router = useRouter();
+
+    return links.map((link, index) => {
+        const isActive = router.pathname === link.url || router.asPath === link.url;
+
+        return (
+            <li key={index} className={classNames(inMobileMenu ? 'text-center w-full' : 'inline-flex items-stretch')}>
+                <HeaderLink
+                    {...link}
+                    className={classNames(
+                        inMobileMenu ? 'textheader' : 'p-4 link-fill',
+                        'relative',
+                        isActive &&
+                            'after:content-[""] after:absolute after:left-4 after:right-4 after:-bottom-0.5 after:h-[2px] after:bg-brown'
+                    )}
+                />
+            </li>
+        );
+    });
 }
 
 function ListOfSocialLinks({ links, inMobileMenu = false }) {

@@ -1,13 +1,10 @@
 import { useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-// Vi importerar Swipers register-funktion
 import { register } from 'swiper/element/bundle';
 import { Mousewheel } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
-// Importera Swipers stilar
 import 'swiper/swiper.css';
 
-// Kör registreringen så att Next.js förstår Swiper-komponenterna på webben
 register();
 
 type ProcessSliderProps = {
@@ -59,14 +56,13 @@ export default function ProjectProcessSlider({
     ].filter((s) => s.image);
 
     const [activeIndex, setActiveIndex] = useState(0);
+    // Håller koll på vilken bild som ska visas i popupen
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-    // Säkerhetsspärr: Göm sektionen om datan är tom
-    if (slides.length === 0) {
-        return null;
-    }
+    if (slides.length === 0) return null;
 
     return (
-        <section className="w-full bg-p-yellow pb-20 pt-13 px-8 md:px-19  overflow-hidden select-none">
+        <section className="relative w-full bg-p-yellow pb-20 pt-13 px-8 md:px-19 overflow-hidden select-none">
             {/* SEKTIONSRUBRIK */}
             <div className="flex flex-col items-center text-center mb-8">
                 <h2 className="text-h3 text-p-red-brown mb-0 md:mb-4">Processen</h2>
@@ -75,15 +71,27 @@ export default function ProjectProcessSlider({
             {/* SLIDERN */}
             <div className="w-full cursor-grab active:cursor-grabbing px-9">
                 <Swiper
+                    key={slides.length}
                     modules={[Mousewheel]}
                     className="w-full !overflow-visible"
                     centeredSlides={true}
-                    slidesPerView={2.9}
-                    spaceBetween={10}
+                    slidesPerView={1}
+                    spaceBetween={15}
                     simulateTouch={true}
                     grabCursor={true}
                     mousewheel={{ forceToAxis: true }}
                     loop={true}
+                    observer={true}
+                    observeParents={true}
+                    breakpointsBase="container"
+                    breakpoints={{
+                        400: { slidesPerView: 2.1, spaceBetween: 20 },
+                        600: { slidesPerView: 2.5, spaceBetween: 30 },
+                        1024: {
+                            slidesPerView: 2.5,
+                            spaceBetween: 30
+                        }
+                    }}
                     onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
                 >
                     {slides.map((slide, index) => {
@@ -92,10 +100,11 @@ export default function ProjectProcessSlider({
                         return (
                             <SwiperSlide key={index} className="transition-all duration-500">
                                 <div
-                                    className={`w-[300px] h-[300px] overflow-hidden transition-all duration-500 ${
+                                    onClick={() => isCenter && setSelectedImage(slide.image || null)}
+                                    className={`w-full h-[300px] sm:h-[420px] overflow-hidden rounded-[5px] transition-all duration-500 cursor-pointer ${
                                         isCenter
-                                            ? 'grayscale-0 scale-100 opacity-100 border-2 border-p-red/20'
-                                            : 'grayscale scale-90 opacity-40 pointer-events-none'
+                                            ? 'grayscale-0 scale-100 opacity-100 hover:scale-[1.02]'
+                                            : 'grayscale scale-85 opacity-40 pointer-events-none'
                                     }`}
                                 >
                                     <img
@@ -110,16 +119,37 @@ export default function ProjectProcessSlider({
                 </Swiper>
             </div>
 
-            {/* DYNAMISK UNDERTEXT */}
-            <div className="max-w-2xl mx-auto text-center mt-12 px-6 min-h-[80px] flex items-center justify-center">
+            {/* UNDERTEXT */}
+            <div className="max-w-2xl mx-auto text-center mt-1 px-6 min-h-[80px] flex items-center justify-center">
                 <p
-                    className="text-p-red/90 text-xl md:text-2xl font-medium leading-relaxed transition-all duration-500"
-                    style={{ fontFamily: '"neue-kabel", sans-serif' }}
+                    className=" category-text text-[16px] md:text-[20px] leading-[25px] md:leading-[39px] transition-all duration-500"
                     key={activeIndex}
                 >
-                    {slides[activeIndex]?.text || 'Beskrivning saknas för detta processteg.'}
+                    {slides[activeIndex]?.text || ''}
                 </p>
             </div>
+
+            {/* POPUP / MODAL */}
+            {selectedImage && (
+                <div
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 md:p-10 cursor-zoom-out animate-in fade-in duration-300"
+                    onClick={() => setSelectedImage(null)}
+                >
+                    <div className="relative max-w-5xl max-h-full">
+                        <img
+                            src={selectedImage}
+                            alt="Förstorad processbild"
+                            className="w-auto h-auto max-w-full max-h-[90vh] rounded-[5px] shadow-2xl animate-in zoom-in-95 duration-300"
+                        />
+                        <button
+                            className="absolute top-4 right-4 text-white text-3xl hover:scale-110 transition-transform"
+                            onClick={() => setSelectedImage(null)}
+                        >
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

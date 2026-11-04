@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import dayjs from 'dayjs';
-import Markdown from 'markdown-to-jsx';
 import * as React from 'react';
 
 import { Annotated } from '@/components/Annotated';
@@ -8,7 +7,6 @@ import Link from '@/components/atoms/Link';
 import { DynamicComponent } from '@/components/components-registry';
 import ImageBlock from '@/components/molecules/ImageBlock';
 import { PageComponentProps, ProjectLayout } from '@/types';
-import HighlightedPreBlock from '@/utils/highlighted-markdown';
 import BaseLayout from '../BaseLayout';
 import ProjectHoverCategories from './ProjectHoverCategories';
 import ProjectProcessSlider from './ProjectProcessSlider';
@@ -114,27 +112,33 @@ const Component: React.FC<ComponentProps> = (props) => {
                         <ProjectProcessSlider {...props} />
                     </div>
                 </section>
-
-                {/* 6. BRÖDTEXTEN (All din Markdown-text hamnar här under bilden i en ren container) */}
-                {markdownContent && (
-                    <div className="w-full max-w-3xl mx-auto px-4 mt-16 text-[#540A04]">
-                        <Markdown
-                            options={{ forceBlock: true, overrides: { pre: HighlightedPreBlock } }}
-                            className="prose sm:prose-lg"
-                        >
-                            {markdownContent}
-                        </Markdown>
-                    </div>
-                )}
             </article>
 
-            {/* NAVIGERING: Föregående / Nästa projekt (Helt intakt från mallen) */}
             {(prevProject || nextProject) && (
-                <nav className="px-4 mt-12 mb-20">
-                    <div className="grid max-w-5xl mx-auto gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-8">
-                        {prevProject && <ProjectNavItem project={prevProject} className={undefined} />}
+                <nav className="w-full bg-p-red-brown py-16 px-8 md:px-19 overflow-hidden">
+                    {/* En container som maxar bredden och centrerar innehållet */}
+                    <div className="w-full flex flex-col gap-12 relative">
+                        {/* NÄSTA PROJEKT (Placeras till vänster) */}
                         {nextProject && (
-                            <ProjectNavItem project={nextProject} className="sm:items-end sm:col-start-2" />
+                            <div className="self-start w-[80%] md:w-[60%] flex flex-col gap-4">
+                                <h3 className="text-h4 uppercase">Nästa projekt</h3>
+                                <div className="flex items-center gap-3">
+                                    <ProjectNavItem project={nextProject} className="items-end" />
+                                    <span className="text-white text-3xl hidden sm:block">→</span>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* FÖREGÅENDE PROJEKT (Placeras till höger) */}
+                        {prevProject && (
+                            <div className="self-end w-[80%] md:w-[60%]  flex flex-col gap-4 items-end text-right mt-8">
+                                <h3 className="text-h5 uppercase">Eller föregående projekt</h3>
+                                <div className="flex items-center gap-3">
+                                    <span className="text-white text-3xl hidden sm:block">←</span>
+                                    {/* Även här skickas className med */}
+                                    <ProjectNavItem project={prevProject} className="items-start" />
+                                </div>
+                            </div>
                         )}
                     </div>
                 </nav>
@@ -205,18 +209,16 @@ function ProjectMedia({ media }: ProjectMediaProps) {
 function ProjectNavItem({ project, className }) {
     return (
         <Annotated content={project}>
-            <Link className={classNames('group flex flex-col gap-6 items-start', className)} href={project}>
+            <Link className={classNames('group flex flex-col gap-6 w-full', className)} href={project}>
                 {project.featuredImage && (
-                    <div className="w-full overflow-hidden aspect-3/2">
+                    <div className="w-full overflow-hidden aspect-6/2">
                         <ImageBlock
                             {...project.featuredImage}
                             className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                         />
                     </div>
                 )}
-                <span className="text-lg leading-tight uppercase transition bottom-shadow-1 group-hover:bottom-shadow-5">
-                    {project.title}
-                </span>
+                <span className="nere uppercase transition">{project.title}</span>
             </Link>
         </Annotated>
     );
