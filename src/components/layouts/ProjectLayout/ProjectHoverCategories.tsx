@@ -40,9 +40,9 @@ export default function ProjectHoverCategories({
     const currentActiveCategory = categories.find((cat) => cat.id === activeId);
 
     return (
-        <section className="w-full max-w-5xl mx-auto px-10 pt-10 pb-5 md:py-20 flex flex-col md:flex-row gap-7 xsm:gap-12 items-start select-none">
+        <section className="w-full max-w-5xl bg-p-yellow mx-auto px-10 pt-10 pb-5 md:py-20 flex flex-col md:flex-row gap-7 xsm:gap-12 items-start select-none">
             {/* VÄNSTER SPALT: Menyvalen */}
-            <div className="w-full items-center md:items-stretch justify-center md:justify-normal md:w-1/3 flex flex-col gap-2 xsm:gap-5">
+            <div className="bg-p-yellow w-full items-center md:items-stretch justify-center md:justify-normal md:w-1/3 flex flex-col gap-2 xsm:gap-5">
                 {categories.map((cat) => {
                     const isActive = cat.id === activeId;
 
@@ -81,7 +81,7 @@ export default function ProjectHoverCategories({
             </div>
 
             {/* HÖGER SPALT: Den dynamiska textrutan */}
-            <div className="w-full md:w-2/3 h-[300px] xsm:h-[200px] md:h-[300px] overflow-hidden flex items-top justify-start text-center md:text-left transition-all duration-500">
+            <div className="bg-p-yellow w-full md:w-2/3 h-[300px] xsm:h-[200px] md:h-[300px] overflow-hidden flex items-top justify-start text-center md:text-left transition-all duration-500">
                 <p className="category-text transition-all duration-300 text-[16px] md:text-[20px] leading-[25px] md:leading-[39px]">
                     {currentActiveCategory?.text}
                 </p>

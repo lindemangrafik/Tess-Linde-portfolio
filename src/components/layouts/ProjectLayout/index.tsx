@@ -72,7 +72,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <article>
                 <section className="relative w-full min-h-screen bg-p-yellow pt-12 md:pt-20  flex flex-col items-center justify-start overflow-hidden">
                     {/* CENTRERAT TEXTBLOCK (Din Figma-layout) */}
-                    <div className="relative z-10 flex flex-col items-center text-center max-w-5xl px-4 select-none ">
+                    <div className=" relative z-10 flex flex-col items-center text-center max-w-5xl px-4 select-none ">
                         {/* 1. GIGANTISK PROJEKTRUBRIK (T.ex. "SÖDRA") */}
                         <h1 className="text-h1">{title}</h1>
                         {/* 2. DET BRUNA STRÄCKET UNDER RUBRIKEN */}
@@ -97,7 +97,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                 </section>
 
                 <section>
-                    <div className="mb-2">
+                    <div className=" bg-p-yellow">
                         <ProjectHoverCategories {...props} />
                     </div>
                 </section>
