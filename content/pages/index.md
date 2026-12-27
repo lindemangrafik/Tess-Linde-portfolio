@@ -32,6 +32,17 @@ sections:
         textAlign: left
     type: HeroSection
     actions: []
+  - type: PortfolioNavigation
+    colors: colors-f
+    elementId: portfolio-navigation
+    styles:
+      self:
+        height: auto
+        width: wide
+        padding:
+          - pt-8
+          - pb-12
+
   - colors: colors-f
     type: FeaturedProjectsSection
     elementId: ''
